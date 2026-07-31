@@ -1,0 +1,56 @@
+[
+  {
+    "id": "pos_01",
+    "audio_file": "pos_01.mp3",
+    "reference_text": "je tenais à vous dire que je suis très content de ma dernière commande tout était parfait et livré à temps",
+    "reference_sentiment": "positif"
+  },
+  {
+    "id": "pos_02",
+    "audio_file": "pos_02.mp3",
+    "reference_text": "un grand merci à votre équipe laccueil était chaleureux et le produit correspond exactement à mes attentes",
+    "reference_sentiment": "positif"
+  },
+  {
+    "id": "pos_03",
+    "audio_file": "pos_03.mp3",
+    "reference_text": "franchement bravo cest la meilleure expérience client que jai eue depuis longtemps",
+    "reference_sentiment": "positif"
+  },
+  {
+    "id": "neg_01",
+    "audio_file": "neg_01.mp3",
+    "reference_text": "je suis très mécontent mon colis est arrivé cassé et personne ne répond au téléphone",
+    "reference_sentiment": "négatif"
+  },
+  {
+    "id": "neg_02",
+    "audio_file": "neg_02.mp3",
+    "reference_text": "cest inacceptable jattends encore un remboursement promis il y a un mois",
+    "reference_sentiment": "négatif"
+  },
+  {
+    "id": "neg_03",
+    "audio_file": "neg_03.mp3",
+    "reference_text": "le service a été catastrophique du début à la fin je ne recommanderai jamais votre entreprise",
+    "reference_sentiment": "négatif"
+  },
+  {
+    "id": "neu_01",
+    "audio_file": "neu_01.mp3",
+    "reference_text": "pouvez vous me confirmer les horaires douverture de votre magasin ce week-end",
+    "reference_sentiment": "neutre"
+  },
+  {
+    "id": "neu_02",
+    "audio_file": "neu_02.mp3",
+    "reference_text": "je voudrais savoir combien coûte la livraison pour une commande en dehors de dakar",
+    "reference_sentiment": "neutre"
+  },
+  {
+    "id": "neu_03",
+    "audio_file": "neu_03.mp3",
+    "reference_text": "jaimerais avoir des informations sur les moyens de paiement acceptés sur votre site",
+    "reference_sentiment": "neutre"
+  }
+]
