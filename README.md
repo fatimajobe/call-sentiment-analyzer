@@ -5,57 +5,58 @@ Pipeline automatisé qui transcrit un appel vocal en texte (ASR) puis en détect
 ---
 
 ## 📐 Architecture
-
-```
 Audio (.wav/.mp3)
-      │
-      ▼
+│
+▼
 Préparation audio (mono, 16kHz, normalisation, contrôles)
-      │
-      ▼
+│
+▼
 ASR — Wav2Vec 2.0 (jonatasgrosman/wav2vec2-large-xlsr-53-french)
-      │
-      ▼
+│
+▼
 Sentiment — DistilCamemBERT fine-tuné
-      │
-      ▼
+│
+▼
 { transcription, sentiment, confidence }
-```
+
 
 ---
 
 ## 🗂️ Structure du projet
 
-```
 call-sentiment-analyzer/
 ├── app/
-│   ├── config.py            # Paramètres centralisés (SR, seuils, modèles...)
-│   ├── core.py               # Orchestrateur du pipeline complet
-│   ├── audio_ops/
-│   │   ├── loader.py         # Chargement, validation et normalisation audio
-│   │   └── speech_to_text.py # Transcription via Wav2Vec 2.0
-│   ├── nlp/
-│   │   └── sentiment_engine.py  # Classification de sentiment
-│   ├── rest_api/
-│   │   └── server.py         # API REST (FastAPI)
-│   └── web_ui/
-│       └── interface.py      # Interface Gradio
-├── tests/                    # Tests unitaires (pytest)
-├── colab/                    # Scripts d'exploration pour Google Colab
-├── sample_audio/             # 3 fichiers audio de démo (1 par classe)
-├── scripts/                  # Exemple d'appel à l'API
-├── documentation/            # Résultats de démonstration
+│ ├── config.py # Paramètres centralisés (SR, seuils, modèles...)
+│ ├── core.py # Orchestrateur du pipeline complet
+│ ├── audio_ops/
+│ │ ├── loader.py # Chargement, validation et normalisation audio
+│ │ └── speech_to_text.py # Transcription via Wav2Vec 2.0
+│ ├── nlp/
+│ │ └── sentiment_engine.py # Classification de sentiment
+│ ├── rest_api/
+│ │ └── server.py # API REST (FastAPI)
+│ ├── web_ui/
+│ │ └── interface.py # Interface Gradio
+│ └── evaluation/
+│ ├── metrics.py # Calcul WER / accuracy / F1
+│ └── run_evaluation.py # Script d'évaluation quantitative (bonus)
+├── tests/ # Tests unitaires (pytest)
+├── colab/ # Scripts d'exploration pour Google Colab
+├── sample_audio/ # 3 fichiers audio de démo (1 par classe)
+├── eval_data/ # Jeu de données annoté pour l'évaluation (bonus)
+├── scripts/ # Exemple d'appel à l'API
+├── documentation/ # Résultats de démonstration + rapport d'évaluation
 ├── requirements.txt
-├── Dockerfile                # (bonus)
+├── Dockerfile # (bonus)
 └── README.md
-```
+
 
 ---
 
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/<ton-compte>/call-sentiment-analyzer.git
+git clone https://github.com/fatimajobe/call-sentiment-analyzer.git
 cd call-sentiment-analyzer
 
 python3 -m venv venv
@@ -138,6 +139,25 @@ Le pipeline gère proprement :
 ## 🧪 Démonstration
 
 3 fichiers audio de test (`sample_audio/`), un par classe de sentiment, avec les résultats documentés dans `documentation/demo_results.md`.
+
+---
+
+## 📊 Évaluation quantitative (bonus)
+
+Un petit jeu de données annoté (`eval_data/manifest.json`, 9 phrases : 3 par classe de sentiment) permet de mesurer :
+- le **WER** (Word Error Rate) global de l'ASR ;
+- l'**accuracy** et le **F1-score macro** de la classification de sentiment.
+
+**1. Générer l'audio du jeu d'évaluation** (sur Colab, via `colab/generate_eval_audio.py`).
+
+**2. Lancer l'évaluation :**
+```bash
+python -m app.evaluation.run_evaluation
+```
+
+Le script affiche un résumé dans la console et écrit un rapport détaillé dans `documentation/evaluation_report.md` (WER global, accuracy, precision/recall/F1 macro, rapport par classe, et détail ligne par ligne).
+
+**Résultats obtenus :** WER = 0.144, Accuracy = 1.000, F1-score macro = 1.000 (détail complet dans `documentation/evaluation_report.md`).
 
 ---
 
